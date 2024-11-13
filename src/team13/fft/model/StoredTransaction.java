@@ -3,11 +3,13 @@ import java.time.LocalDate;
 
 public class StoredTransaction extends Transaction
 {
-	private Buyer buyer;
+	private int points;
+	private boolean isRepeated;
 	
-	public StoredTransaction(LocalDate date, String description, double value, boolean isCredit, Buyer buyer)
+	public StoredTransaction(LocalDate date, String description, double value, boolean isCredit, int points, boolean isRepeated)
 	{
 		super(date,description,value,isCredit);
-		this.buyer = buyer;
+		this.points = points;
+		this.isRepeated = isRepeated;
 	}
 }
