@@ -36,8 +36,14 @@ public class StoredTransaction extends Transaction
 		return category.getLabel();
 	}
 	
+	public void addPoints(int pointsIn)
+	{
+		points += pointsIn;
+	}
 	
-	
-	
-	
+	//@Override
+	public String toString()
+	{
+		return super.toString() + " | " + this.getBuyer();
+	}
 }
