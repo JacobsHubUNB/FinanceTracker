@@ -1,8 +1,11 @@
 package team13.fft.model;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class StoredTransaction extends Transaction
 {
+	private Buyer buyer;
+	private Category category;
 	private int points;
 	private boolean isRepeated;
 	
@@ -12,4 +15,29 @@ public class StoredTransaction extends Transaction
 		this.points = points;
 		this.isRepeated = isRepeated;
 	}
+	
+	public void setBuyer(Buyer newBuyer)
+	{
+		buyer = newBuyer;
+	}
+	
+	public String getBuyer()
+	{
+		return buyer.getId();
+	}
+	
+	public void setCategory(Category newCategory)
+	{
+		category = newCategory;
+	}
+	
+	public String getCategory()
+	{
+		return category.getLabel();
+	}
+	
+	
+	
+	
+	
 }
