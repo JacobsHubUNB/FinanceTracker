@@ -1,6 +1,5 @@
 package team13.fft.model;
 import java.time.LocalDate;
-import java.util.ArrayList;
 
 public class StoredTransaction extends Transaction
 {
