@@ -42,7 +42,8 @@ public class StoredTransaction extends Transaction
 	
 	public int getPoints()
 	{
-		return points;
+		int temp = points;
+		return temp;
 	}
 	
 	//@Override
