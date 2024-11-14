@@ -40,6 +40,11 @@ public class StoredTransaction extends Transaction
 		points += pointsIn;
 	}
 	
+	public int getPoints()
+	{
+		return points;
+	}
+	
 	//@Override
 	public String toString()
 	{
