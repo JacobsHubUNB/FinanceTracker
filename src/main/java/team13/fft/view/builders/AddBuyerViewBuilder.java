@@ -21,6 +21,7 @@ public class AddBuyerViewBuilder implements Builder<Region> {
 		results.add(idField(), 5, 1);
 		results.add(nameLabel(), 4, 2);
 		results.add(nameField(), 5, 2);
+		results.add(surnameLabel(), 4, 3);
 		results.add(buyerButton(), 5, 10);
 		return results;
 	}
@@ -51,6 +52,11 @@ public class AddBuyerViewBuilder implements Builder<Region> {
 		TextField results = new TextField();
 		results.setEditable(true);
 		results.setPrefWidth(200);
+		return results;
+	}
+	
+	private Node surnameLabel() {
+		Label results = new Label("Last Name: ");
 		return results;
 	}
 	
