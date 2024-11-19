@@ -18,6 +18,7 @@ public class AddBuyerViewBuilder implements Builder<Region> {
 		results.setId("load-pane");
 		results.add(title(),5,0);
 		results.add(statementField(), 5, 1);
+		results.add(browseButton(), 5, 10);
 		return results;
 	}
 	
@@ -30,6 +31,11 @@ public class AddBuyerViewBuilder implements Builder<Region> {
 		TextField results = new TextField();
 		results.setEditable(true);
 		results.setPrefWidth(200);
+		return results;
+	}
+	
+	private Node browseButton() {
+		Button results = new Button("Add Buyer");
 		return results;
 	}
 	
