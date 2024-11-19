@@ -17,11 +17,19 @@ public class AddBuyerViewBuilder implements Builder<Region> {
 		GridPane results = new GridPane(15,15);
 		results.setId("load-pane");
 		results.add(title(),5,0);
+		results.add(statementField(), 5, 1);
 		return results;
 	}
 	
 	private Node title() {
 		Label results = new Label("Enter buyer information");
+		return results;
+	}
+	
+	private Node statementField() {
+		TextField results = new TextField();
+		results.setEditable(true);
+		results.setPrefWidth(200);
 		return results;
 	}
 	
