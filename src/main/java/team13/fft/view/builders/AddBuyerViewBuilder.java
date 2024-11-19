@@ -19,6 +19,7 @@ public class AddBuyerViewBuilder implements Builder<Region> {
 		results.add(title(),5,0);
 		results.add(idField(), 5, 1);
 		results.add(idLabel(), 4, 1);
+		results.add(nameField(), 5, 2);
 		results.add(buyerButton(), 5, 10);
 		return results;
 	}
@@ -34,6 +35,13 @@ public class AddBuyerViewBuilder implements Builder<Region> {
 	}
 	
 	private Node idField() {
+		TextField results = new TextField();
+		results.setEditable(true);
+		results.setPrefWidth(200);
+		return results;
+	}
+	
+	private Node nameField() {
 		TextField results = new TextField();
 		results.setEditable(true);
 		results.setPrefWidth(200);
