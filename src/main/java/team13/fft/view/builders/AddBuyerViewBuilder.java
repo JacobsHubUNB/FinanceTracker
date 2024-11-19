@@ -1,0 +1,28 @@
+package team13.fft.view.builders;
+
+import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.GridPane;
+import javafx.util.Builder;
+
+public class AddBuyerViewBuilder implements Builder<Region> {
+	
+	public AddBuyerViewBuilder() {}
+	
+	@Override
+	public Region build() {
+		GridPane results = new GridPane(15,15);
+		results.setId("load-pane");
+		results.add(title(),5,0);
+		return results;
+	}
+	
+	private Node title() {
+		Label results = new Label("Enter buyer information");
+		return results;
+	}
+	
+}
