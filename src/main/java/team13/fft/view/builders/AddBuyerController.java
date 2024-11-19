@@ -11,4 +11,8 @@ public class AddBuyerController {
 		this.builder = new AddBuyerViewBuilder();
 	}
 	
+	public Region getView () {
+		return builder.build();
+	}
+	
 }
