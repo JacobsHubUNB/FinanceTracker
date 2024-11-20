@@ -1,13 +1,18 @@
 package team13.fft.model;
 
 import java.util.ArrayList;
+import team13.fft.datastore.DataReader;
 
+//Author: Eric and Sam
 public class CategoryList {
 
 	private ArrayList<Category> listOfCategory;
-	
-	public CategoryList () {
-		listOfCategory = new ArrayList<>();
+	//Author: Sam
+	public CategoryList (DateReader<Category> reader) {
+		listOfCategory = reader.load();
+		if (listOfCategory == null) {
+			listOfCategory = new ArrayList<>();
+		}		
 	}
 	
 	public void addCategory (Category category) {
