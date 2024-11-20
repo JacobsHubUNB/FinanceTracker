@@ -5,12 +5,17 @@ package team13.fft.model;
 
 import java.util.ArrayList;
 
+import team13.fft.datastore.DataReader;
+
 public class BuyerList {
 
 	private ArrayList<Buyer> buyerList;
 	
-	public BuyerList () {
-		buyerList = new ArrayList<>();
+	public BuyerList (DataReader<Buyer> reader) {
+		buyerList = reader.load();
+		if (buyerList == null) {
+			buyerList = new ArrayList<>();
+		}
 	}
 	
 	public void addBuyer (Buyer buyer) {
