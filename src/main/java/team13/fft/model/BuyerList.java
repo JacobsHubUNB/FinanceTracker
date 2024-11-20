@@ -17,11 +17,11 @@ public class BuyerList {
 			buyerList = new ArrayList<>();
 		}		
 	}
-	
+	// Author: E Forward
 	public void addBuyer (Buyer buyer) {
 		buyerList.add(buyer);
 	}
-	
+	// Author: E Forward
 	public boolean removeBuyer(Buyer buyer) {
 		return buyerList.remove(buyer);
 	}

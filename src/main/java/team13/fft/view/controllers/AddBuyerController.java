@@ -1,9 +1,10 @@
 // Author: E Forward
 
-package team13.fft.view.builders;
+package team13.fft.view.controllers;
 
 import javafx.scene.layout.Region;
 import javafx.util.Builder;
+import team13.fft.view.builders.AddBuyerViewBuilder;
 
 public class AddBuyerController {
 
