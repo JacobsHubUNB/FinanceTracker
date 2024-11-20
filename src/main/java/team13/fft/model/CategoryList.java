@@ -8,7 +8,7 @@ public class CategoryList {
 
 	private ArrayList<Category> listOfCategory;
 	//Author: Sam
-	public CategoryList (DateReader<Category> reader) {
+	public CategoryList (DataReader<Category> reader) {
 		listOfCategory = reader.load();
 		if (listOfCategory == null) {
 			listOfCategory = new ArrayList<>();
