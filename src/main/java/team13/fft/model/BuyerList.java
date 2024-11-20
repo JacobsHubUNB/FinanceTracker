@@ -4,7 +4,7 @@
 package team13.fft.model;
 
 import java.util.ArrayList;
-import team13.fft.datastore.DataReader;
+//import team13.fft.datastore.DataReader;
 
 public class BuyerList {
 
