@@ -2,7 +2,7 @@
 package team13.fft.model;
 import java.time.LocalDate;
 
-public abstract class Transaction {
+public class Transaction {
 	private LocalDate date;
 	private String description;
 	private double value;
