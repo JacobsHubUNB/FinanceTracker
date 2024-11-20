@@ -1,26 +1,45 @@
-package team13.fft.model;
-//Author: E Forward
+// Author: E Forward
+// Author: Sam Kyataka
 
+package team13.fft.model;
+
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Buyer {
+@SuppressWarnings("serial")
+public class Buyer implements Serializable{
 	
-	private String Id;
+	private final String ID;
 	private String firstName;
 	private String lastName;
 	private ArrayList<String> tags;
 	
 	public Buyer (String Id, String firstName, String lastName) {
-		this.Id = Id;
+		this.ID = Id;
 		this.firstName = firstName;
 		this.lastName = lastName;
 		tags = new ArrayList<>();
 	}
 	
 	public String getId() {
-		return Id;
+		return ID;
 	}
 	
+	public String getFirstName() {
+		return firstName;
+	}
+
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
+
+	public String getLastName() {
+		return lastName;
+	}
+
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
 	public void addTag(String tag) {
 		tags.add(tag);
 	}
@@ -28,9 +47,12 @@ public class Buyer {
 	public boolean removeTag(String tag) {
 		return tags.remove(tag);
 	}
-	
+	//Author: Sam Kyataka
 	public ArrayList<String> getTagList () {
-		return tags;
+		ArrayList<String> copy = new ArrayList<String>(tags.size());
+		for (String tag: tags) {
+			copy.add(tag);
+		}
+		return copy;
 	}
-
 }
