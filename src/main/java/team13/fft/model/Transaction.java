@@ -2,7 +2,7 @@
 package team13.fft.model;
 import java.time.LocalDate;
 
-public abstract class Transaction {
+public class Transaction {
 	private LocalDate date;
 	private String description;
 	private double value;
@@ -18,26 +18,22 @@ public abstract class Transaction {
 	
 	public LocalDate getDate()
 	{
-		LocalDate temp = date;
-		return temp;
+		return date;
 	}
 	
 	public String getDescription()
 	{
-		String temp = description;
-		return temp;
+		return description;
 	}
 	
 	public double getValue()
 	{
-		double temp = value;
-		return temp;
+		return value;
 	}
 	
 	public boolean getIsCredit()
 	{
-		boolean temp = isCredit;
-		return temp;
+		return isCredit;
 	}
 	
 	//@Override
