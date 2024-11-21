@@ -1,4 +1,4 @@
-//Author: Sahand Allahviranlou
+//Author: S. Allahviranlou
 package team13.fft.model;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -22,6 +22,7 @@ public class Transaction {
 		return date;
 	}
 	
+	//Author: S. Mdluli
 	public String getDateString() {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/DD/YYYY");
 		String formattedDate = date.format(formatter);
@@ -53,4 +54,5 @@ public class Transaction {
 		}
 		return getDateString() + " | " + description + " | " + value + " | " + valueType;
 	}
+	
 }

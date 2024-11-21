@@ -1,4 +1,4 @@
-//Author: Sahand Allahviranlou
+//Author: S. Allahviranlou
 package team13.fft.model;
 import java.time.LocalDate;
 
@@ -57,6 +57,12 @@ public class StoredTransaction extends Transaction
 	
 	public boolean getRepeatStatus() {
 		return isRepeated;
+	}
+	
+	public boolean getIsRepeated()
+	{
+		boolean temp = isRepeated;
+		return temp;
 	}
 	
 	//@Override

@@ -1,9 +1,9 @@
-// Author: E Forward
-// Author: Sam Kyataka
+// Authors: E Forward, S Kyataka
 
 package team13.fft.model;
 
 import java.util.ArrayList;
+import team13.fft.datastore.DataReader;
 
 import team13.fft.datastore.DataReader;
 
@@ -11,17 +11,18 @@ public class BuyerList implements ObjectList<Buyer> {
 
 	private ArrayList<Buyer> buyerList;
 	
+	//Author: Sam and Eric
 	public BuyerList (DataReader<Buyer> reader) {
 		buyerList = reader.load();
 		if (buyerList == null) {
 			buyerList = new ArrayList<>();
 		}
 	}
-	
+	// Author: E Forward
 	public void addBuyer (Buyer buyer) {
 		buyerList.add(buyer);
 	}
-	
+	// Author: E Forward
 	public boolean removeBuyer(Buyer buyer) {
 		return buyerList.remove(buyer);
 	}
@@ -34,6 +35,5 @@ public class BuyerList implements ObjectList<Buyer> {
 			copy.add(newBuyer);
 		}
 		return copy;
-	}
-	
+	}	
 }

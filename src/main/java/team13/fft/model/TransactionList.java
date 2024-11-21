@@ -8,7 +8,7 @@ public class TransactionList implements ObjectList<Transaction>{
 	private ArrayList<Transaction> transactionList;
 	private int month;
 	private int year;
-	//Author: Sahand Allahviranlou and sam
+	//Authors: Sahand Allahviranlou, Sam, and S. Mdluli
 	public TransactionList(DataReader<Transaction> reader)
 	{
 		transactionList = reader.load();
@@ -24,18 +24,18 @@ public class TransactionList implements ObjectList<Transaction>{
 		}
 	}
 	
+	//Author S. Mdluli
 	public int getMonth() {
 		return month;
 	}
-	
-	public int getYear() {
-		return year;
-	}
-	
+	//Author S. Mdluli
 	public void addTransaction(Transaction t) {
 		transactionList.add(t);
 	}
-
+	//Author S. Mdluli
+	public int getYear() {
+		return year;
+	}
 	public ArrayList<Transaction> getList() {
 		ArrayList<Transaction> copy = new ArrayList<Transaction>(transactionList.size());
 		
