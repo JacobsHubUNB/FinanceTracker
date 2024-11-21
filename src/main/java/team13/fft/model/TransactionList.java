@@ -5,7 +5,7 @@ import team13.fft.datastore.DataReader;
 public class TransactionList {
 	private ArrayList<Transaction> transactionList;
 	private int month;
-	//Author: Sahand Allahviranlou
+	//Author: S. Allahviranlou
 	public TransactionList(int month, DataReader<Transaction> reader)
 	{
 		transactionList = reader.load();
@@ -15,11 +15,11 @@ public class TransactionList {
 		this.month = month;
 		
 	}
-//Author Sinethemba Mdluli
+//Author S. Mdluli
 	public int getMonth() {
 		return month;
 	}
-//Author Sinethemba Mdluli
+//Author S. Mdluli
 	public void addTransaction(Transaction T) {
 		transactionList.add(T);
 	}
