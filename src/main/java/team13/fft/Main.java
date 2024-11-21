@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-package team13.fft;
-public class Main {
-=======
 // Author: E Forward
 
 package team13.fft;
@@ -30,6 +26,4 @@ public class Main extends Application{
 		primaryStage.setScene(new Scene(mainLayout, 530, 300));
 		primaryStage.show();
 	}
->>>>>>> branch 'D3A-Transactions' of git@github.com:myUNB-CSCourses/fft-s1t13.git
-
 }
