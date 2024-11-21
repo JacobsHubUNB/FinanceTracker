@@ -26,5 +26,4 @@ public class Main extends Application{
 		primaryStage.setScene(new Scene(mainLayout, 530, 300));
 		primaryStage.show();
 	}
-
 }
