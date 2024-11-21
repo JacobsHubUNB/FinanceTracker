@@ -17,6 +17,5 @@ public class Category implements Serializable{
 	
 	public String getLabel () {
 		return label;
-	}
-	
+	}	
 }
