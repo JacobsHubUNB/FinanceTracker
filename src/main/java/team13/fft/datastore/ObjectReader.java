@@ -10,9 +10,9 @@ import team13.fft.model.Category;
 
 //Author: Sam Kyataka
 @SuppressWarnings("unused")
-public class ObjectReader<E> implements DataReader<E>{
+public class ObjectReader<ObjType> implements DataReader<ObjType>{
 	private String fileName;
-	private ArrayList<E> list;
+	private ArrayList<ObjType> list;
 	
 	public ObjectReader (String fileIn) {
 		fileName = fileIn;
@@ -20,7 +20,7 @@ public class ObjectReader<E> implements DataReader<E>{
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public ArrayList<E> load() {
+	public ArrayList<ObjType> load() {
 		list = null;
 		FileInputStream inputStream = null;
 		
@@ -30,7 +30,7 @@ public class ObjectReader<E> implements DataReader<E>{
 			boolean end = false;
 			while(!end) {
 				try {
-					list.add((E) objStream.readObject());
+					list.add((ObjType) objStream.readObject());
 				}
 				catch(EOFException e) {
 					end = true;

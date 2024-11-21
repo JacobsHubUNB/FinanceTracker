@@ -28,14 +28,23 @@ public class ObjectWriter <ObjType extends Serializable , ListType extends Objec
 				objStream = new ObjectOutputStream(outStream);
 				ArrayList<ObjType> data = list.getList();
 				for (int i = 0; i < data.size(); i++) {
-					
-				}
-				
-				success = true;
-				
+					objStream.writeObject(data.get(i));
+				}				
+				success = true;				
 			}
 			catch(IOException e) {
 				System.out.println("Writing Objects to the file failed");
+			}
+			finally {
+				if (outStream != null && objStream != null) {
+					try{
+						objStream.close();
+						outStream.close();
+					}
+					catch (IOException e) {
+						System.out.println("Failed closing the object output streams.");
+					}									
+				}
 			}
 		}
 		return success;

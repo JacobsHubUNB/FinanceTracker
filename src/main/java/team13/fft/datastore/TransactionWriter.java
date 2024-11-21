@@ -77,7 +77,7 @@ public class TransactionWriter implements DataWriter {
 						workBook.close();
 						outStream.close();
 					} catch (IOException e) {
-						System.out.println("Closing the streams failed.");
+						System.out.println("Closing the transaction output streams failed.");
 					}
 				}
 			}

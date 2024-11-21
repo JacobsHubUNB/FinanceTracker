@@ -12,10 +12,12 @@ public class TransactionList implements ObjectList<Transaction>{
 	public TransactionList(DataReader<Transaction> reader)
 	{
 		transactionList = reader.load();
-		month = transactionList.get(0).getDate().getMonthValue();
-		year = transactionList.get(0).getDate().getYear();
 		
-		if (transactionList == null) {
+		if (transactionList != null) {
+			month = transactionList.get(0).getDate().getMonthValue();
+			year = transactionList.get(0).getDate().getYear();
+		}
+		else{
 			transactionList = new ArrayList<>();
 			month = LocalDate.now().getMonthValue();
 			year = LocalDate.now().getYear();
