@@ -1,7 +1,9 @@
+//Authors: E Forward, S Kyataka
+
 package team13.fft.model;
 
 import java.io.Serializable;
-//Authors: Eric and Sam
+
 @SuppressWarnings("serial")
 public class Category implements Serializable{
 

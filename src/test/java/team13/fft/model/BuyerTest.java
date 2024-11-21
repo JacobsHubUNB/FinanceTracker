@@ -1,4 +1,5 @@
 // Author: E Forward
+
 package team13.fft.model;
 
 import static org.junit.jupiter.api.Assertions.*;
