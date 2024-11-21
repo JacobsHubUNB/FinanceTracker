@@ -8,6 +8,7 @@ import java.util.ArrayList;
 
 import team13.fft.model.ObjectList;
 
+//Author: Sam Kyataka
 public class ObjectWriter <ObjType extends Serializable , ListType extends ObjectList<ObjType>> implements DataWriter{
 	private String fileName;
 	private ListType list;

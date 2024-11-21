@@ -1,4 +1,4 @@
-//Author: S. Allahviranlou
+//Author: S. Allahviranlou and S. Mdluli
 package team13.fft.model;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;

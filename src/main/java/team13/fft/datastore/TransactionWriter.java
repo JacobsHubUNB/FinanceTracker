@@ -14,6 +14,7 @@ import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
+//Author: Sam Kyataka
 public class TransactionWriter implements DataWriter {
 	private String fileName;
 	private TransactionList list;

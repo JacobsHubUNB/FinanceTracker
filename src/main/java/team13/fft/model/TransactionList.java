@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import team13.fft.datastore.DataReader;
 
+//Authors: Sahand Allahviranlou, Sam, and S. Mdluli
 public class TransactionList implements ObjectList<Transaction>{
 	private ArrayList<Transaction> transactionList;
 	private int month;
@@ -36,6 +37,8 @@ public class TransactionList implements ObjectList<Transaction>{
 	public int getYear() {
 		return year;
 	}
+	
+	//Author: Sam Kyataka
 	public ArrayList<Transaction> getList() {
 		ArrayList<Transaction> copy = new ArrayList<Transaction>(transactionList.size());
 		
