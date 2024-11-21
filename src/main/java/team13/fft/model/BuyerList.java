@@ -1,5 +1,4 @@
-// Author: E Forward
-// Author: Sam Kyataka
+// Authors: E Forward, S Kyataka
 
 package team13.fft.model;
 
