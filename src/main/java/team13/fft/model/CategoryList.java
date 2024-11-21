@@ -5,10 +5,11 @@ package team13.fft.model;
 import java.util.ArrayList;
 import team13.fft.datastore.DataReader;
 
-public class CategoryList {
+//Author: Eric and Sam
+public class CategoryList implements ObjectList<Category> {
 
 	private ArrayList<Category> listOfCategory;
-	//Author: Sam
+	//Author: Sam and Eric
 	public CategoryList (DataReader<Category> reader) {
 		listOfCategory = reader.load();
 		if (listOfCategory == null) {
@@ -24,7 +25,7 @@ public class CategoryList {
 		return listOfCategory.remove(category);
 	}
 	//Author: Sam Kyataka
-	public ArrayList<Category> getCategoryList () {
+	public ArrayList<Category> getList() {
 		ArrayList<Category> copy = new ArrayList<Category>(listOfCategory.size());
 		for (int i = 0; i < listOfCategory.size(); i++) {
 			Category cat = new Category(listOfCategory.get(i).getLabel());
@@ -32,5 +33,4 @@ public class CategoryList {
 		}
 		return copy;
 	}
-	
 }

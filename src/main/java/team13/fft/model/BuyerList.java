@@ -5,16 +5,18 @@ package team13.fft.model;
 import java.util.ArrayList;
 import team13.fft.datastore.DataReader;
 
-public class BuyerList {
+import team13.fft.datastore.DataReader;
+
+public class BuyerList implements ObjectList<Buyer> {
 
 	private ArrayList<Buyer> buyerList;
 	
-	//Author: Sam
+	//Author: Sam and Eric
 	public BuyerList (DataReader<Buyer> reader) {
 		buyerList = reader.load();
 		if (buyerList == null) {
 			buyerList = new ArrayList<>();
-		}		
+		}
 	}
 	// Author: E Forward
 	public void addBuyer (Buyer buyer) {
@@ -25,7 +27,7 @@ public class BuyerList {
 		return buyerList.remove(buyer);
 	}
 	//Author: Sam Kyataka
-	public ArrayList<Buyer> getBuyerList () {
+	public ArrayList<Buyer> getList() {
 		ArrayList<Buyer> copy = new ArrayList<Buyer>(buyerList.size());
 		for (int i = 0; i < buyerList.size(); i++) {
 			Buyer oldBuyer = buyerList.get(i);
@@ -33,6 +35,5 @@ public class BuyerList {
 			copy.add(newBuyer);
 		}
 		return copy;
-	}
-	
+	}	
 }

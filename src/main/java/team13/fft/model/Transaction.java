@@ -1,4 +1,4 @@
-//Author: S. Allahviranlou
+//Author: S. Allahviranlou and S. Mdluli
 package team13.fft.model;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -19,8 +19,7 @@ public class Transaction {
 	
 	public LocalDate getDate()
 	{
-		LocalDate temp = date;
-		return temp;
+		return date;
 	}
 	
 	//Author: S. Mdluli
@@ -32,20 +31,17 @@ public class Transaction {
 	
 	public String getDescription()
 	{
-		String temp = description;
-		return temp;
+		return description;
 	}
 	
 	public double getValue()
 	{
-		double temp = value;
-		return temp;
+		return value;
 	}
 	
 	public boolean getIsCredit()
 	{
-		boolean temp = isCredit;
-		return temp;
+		return isCredit;
 	}
 	
 	//@Override
@@ -56,7 +52,7 @@ public class Transaction {
 		{
 			valueType = "Debit";
 		}
-		return date + " | " + description + " | " + value + " | " + valueType;
+		return getDateString() + " | " + description + " | " + value + " | " + valueType;
 	}
 	
 }

@@ -1,6 +1,6 @@
 // Author: E Forward
 
-package main.java.team13.fft;
+package team13.fft;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
