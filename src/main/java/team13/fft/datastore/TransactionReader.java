@@ -35,8 +35,9 @@ public class TransactionReader implements DataReader<Transaction>{
 			XSSFSheet sheet = workBook.getSheetAt(0);
 			
 			Iterator<Row> rowIterator = sheet.iterator();
-			
+			rowIterator.next();
 			while(rowIterator.hasNext()) {
+				
 				XSSFRow row = (XSSFRow) rowIterator.next();
 				
 				String date = row.getCell(0).getStringCellValue();
@@ -46,7 +47,7 @@ public class TransactionReader implements DataReader<Transaction>{
 				
 				int day = 0, month = 0, year = 0;
 				Scanner scan = new Scanner(date);
-				scan.useDelimiter("/");
+				scan.useDelimiter("-");
 				
 				while(scan.hasNext()) {
 					day = scan.nextInt();
