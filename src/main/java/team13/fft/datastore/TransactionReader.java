@@ -16,7 +16,7 @@ import team13.fft.model.Transaction;
 
 //Author: Sam Kyataka
 public class TransactionReader implements DataReader<Transaction>{
-	String fileName;
+	private String fileName;
 	private ArrayList<Transaction> list;
 	
 	public TransactionReader(String fileIn){

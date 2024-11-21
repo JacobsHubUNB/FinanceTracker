@@ -1,6 +1,7 @@
 //Author: Sahand Allahviranlou
 package team13.fft.model;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class Transaction {
 	private LocalDate date;
@@ -19,6 +20,12 @@ public class Transaction {
 	public LocalDate getDate()
 	{
 		return date;
+	}
+	
+	public String getDateString() {
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/DD/YYYY");
+		String formattedDate = date.format(formatter);
+		return formattedDate;
 	}
 	
 	public String getDescription()
@@ -44,6 +51,6 @@ public class Transaction {
 		{
 			valueType = "Debit";
 		}
-		return date + " | " + description + " | " + value + " | " + valueType;
+		return getDateString() + " | " + description + " | " + value + " | " + valueType;
 	}
 }

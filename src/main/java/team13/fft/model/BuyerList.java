@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 import team13.fft.datastore.DataReader;
 
-public class BuyerList {
+public class BuyerList implements ObjectList<Buyer> {
 
 	private ArrayList<Buyer> buyerList;
 	
@@ -26,7 +26,7 @@ public class BuyerList {
 		return buyerList.remove(buyer);
 	}
 	//Author: Sam Kyataka
-	public ArrayList<Buyer> getBuyerList () {
+	public ArrayList<Buyer> getList() {
 		ArrayList<Buyer> copy = new ArrayList<Buyer>(buyerList.size());
 		for (int i = 0; i < buyerList.size(); i++) {
 			Buyer oldBuyer = buyerList.get(i);

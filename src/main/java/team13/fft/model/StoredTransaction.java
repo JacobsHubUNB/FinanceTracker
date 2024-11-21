@@ -9,9 +9,12 @@ public class StoredTransaction extends Transaction
 	private int points;
 	private boolean isRepeated;
 	
-	public StoredTransaction(LocalDate date, String description, double value, boolean isCredit, int points, boolean isRepeated)
+	public StoredTransaction(LocalDate date, String description, double value, 
+						     boolean isCredit, int points, boolean isRepeated)
 	{
 		super(date,description,value,isCredit);
+		buyer = null;
+		category = null;
 		this.points = points;
 		this.isRepeated = isRepeated;
 	}
@@ -23,6 +26,9 @@ public class StoredTransaction extends Transaction
 	
 	public String getBuyer()
 	{
+		if (buyer == null) {
+			return "";
+		}
 		return buyer.getId();
 	}
 	
@@ -33,6 +39,9 @@ public class StoredTransaction extends Transaction
 	
 	public String getCategory()
 	{
+		if(category == null) {
+			return "";
+		}
 		return category.getLabel();
 	}
 	
@@ -43,8 +52,11 @@ public class StoredTransaction extends Transaction
 	
 	public int getPoints()
 	{
-		int temp = points;
-		return temp;
+		return points;
+	}
+	
+	public boolean getRepeatStatus() {
+		return isRepeated;
 	}
 	
 	//@Override

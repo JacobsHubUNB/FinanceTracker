@@ -11,8 +11,8 @@ import team13.fft.model.Category;
 //Author: Sam Kyataka
 @SuppressWarnings("unused")
 public class ObjectReader<E> implements DataReader<E>{
-	String fileName;
-	ArrayList<E> list;
+	private String fileName;
+	private ArrayList<E> list;
 	
 	public ObjectReader (String fileIn) {
 		fileName = fileIn;

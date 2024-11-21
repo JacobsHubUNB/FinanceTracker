@@ -1,17 +1,62 @@
 package team13.fft.model;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 import team13.fft.datastore.DataReader;
 
-public class TransactionList {
+public class TransactionList implements ObjectList<Transaction>{
 	private ArrayList<Transaction> transactionList;
-	
+	private int month;
+	private int year;
 	//Author: Sahand Allahviranlou and sam
 	public TransactionList(DataReader<Transaction> reader)
 	{
 		transactionList = reader.load();
+		month = transactionList.get(0).getDate().getMonthValue();
+		year = transactionList.get(0).getDate().getYear();
+		
 		if (transactionList == null) {
 			transactionList = new ArrayList<>();
+			month = LocalDate.now().getMonthValue();
+			year = LocalDate.now().getYear();
 		}
+	}
+	
+	public int getMonth() {
+		return month;
+	}
+	
+	public int getYear() {
+		return year;
+	}
+	
+	public void addTransaction(Transaction t) {
+		transactionList.add(t);
+	}
+
+	public ArrayList<Transaction> getList() {
+		ArrayList<Transaction> copy = new ArrayList<Transaction>(transactionList.size());
+		
+		for (int i = 0; i < transactionList.size(); i++) {
+			Transaction transaction = transactionList.get(i);
+			
+			LocalDate date = transaction.getDate();
+			String desc = transaction.getDescription();
+			double value = transaction.getValue();
+			boolean isCredit = transaction.getIsCredit();
+			
+			if (transaction instanceof StoredTransaction) {
+				int points = ((StoredTransaction)transaction).getPoints();
+				boolean repeatStatus = ((StoredTransaction)transaction).getRepeatStatus();
+				
+				transaction = new StoredTransaction(date, desc, value, isCredit, points, repeatStatus);
+			}
+			else {
+				transaction = new Transaction(date, desc, value, isCredit);
+			}
+					
+			copy.add(transaction);
+		}
+		return copy;
 	}
 }

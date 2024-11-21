@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import team13.fft.datastore.DataReader;
 
 //Author: Eric and Sam
-public class CategoryList {
+public class CategoryList implements ObjectList<Category> {
 
 	private ArrayList<Category> listOfCategory;
 	//Author: Sam
@@ -23,7 +23,7 @@ public class CategoryList {
 		return listOfCategory.remove(category);
 	}
 	//Author: Sam Kyataka
-	public ArrayList<Category> getCategoryList () {
+	public ArrayList<Category> getList() {
 		ArrayList<Category> copy = new ArrayList<Category>(listOfCategory.size());
 		for (int i = 0; i < listOfCategory.size(); i++) {
 			Category cat = new Category(listOfCategory.get(i).getLabel());
