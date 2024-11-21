@@ -21,7 +21,7 @@ public class ObjectReader<ObjType> implements DataReader<ObjType>{
 	@SuppressWarnings("unchecked")
 	@Override
 	public ArrayList<ObjType> load() {
-		list = null;
+		list = new ArrayList<ObjType>();
 		FileInputStream inputStream = null;
 		
 		try {

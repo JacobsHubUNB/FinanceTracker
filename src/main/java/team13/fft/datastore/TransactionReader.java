@@ -27,7 +27,7 @@ public class TransactionReader implements DataReader<Transaction>{
 	public ArrayList<Transaction> load() {
 		FileInputStream inputStream = null;
 		XSSFWorkbook workBook = null;
-		list = null;
+		list = new ArrayList<Transaction>();
 		
 		try {
 			inputStream = new FileInputStream(fileName);
