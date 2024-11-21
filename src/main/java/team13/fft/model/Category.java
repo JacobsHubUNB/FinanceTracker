@@ -1,6 +1,9 @@
 package team13.fft.model;
 
-public class Category {
+import java.io.Serializable;
+//Authors: Eric and Sam
+@SuppressWarnings("serial")
+public class Category implements Serializable{
 
 	private String label;
 	

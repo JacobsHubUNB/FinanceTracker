@@ -1,13 +1,18 @@
 package team13.fft.model;
 
 import java.util.ArrayList;
+import team13.fft.datastore.DataReader;
 
+//Author: Eric and Sam
 public class CategoryList {
 
 	private ArrayList<Category> listOfCategory;
-	
-	public CategoryList () {
-		listOfCategory = new ArrayList<>();
+	//Author: Sam
+	public CategoryList (DataReader<Category> reader) {
+		listOfCategory = reader.load();
+		if (listOfCategory == null) {
+			listOfCategory = new ArrayList<>();
+		}		
 	}
 	
 	public void addCategory (Category category) {
@@ -17,9 +22,14 @@ public class CategoryList {
 	public boolean removeCategory (Category category) {
 		return listOfCategory.remove(category);
 	}
-	
+	//Author: Sam Kyataka
 	public ArrayList<Category> getCategoryList () {
-		return listOfCategory;
+		ArrayList<Category> copy = new ArrayList<Category>(listOfCategory.size());
+		for (int i = 0; i < listOfCategory.size(); i++) {
+			Category cat = new Category(listOfCategory.get(i).getLabel());
+			copy.add(cat);
+		}
+		return copy;
 	}
 	
 }
