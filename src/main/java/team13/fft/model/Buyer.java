@@ -13,51 +13,6 @@ public class Buyer implements Serializable{
 	private String firstName;
 	private String lastName;
 	private ArrayList<String> tags;
-<<<<<<< HEAD
-	
-	public Buyer (String Id, String firstName, String lastName) {
-		this.ID = Id;
-		this.firstName = firstName;
-		this.lastName = lastName;
-		tags = new ArrayList<>();
-	}
-	
-	public String getId() {
-		return ID;
-	}
-	
-	public String getFirstName() {
-		return firstName;
-	}
-
-	public void setFirstName(String firstName) {
-		this.firstName = firstName;
-	}
-
-	public String getLastName() {
-		return lastName;
-	}
-
-	public void setLastName(String lastName) {
-		this.lastName = lastName;
-	}
-	public void addTag(String tag) {
-		tags.add(tag);
-	}
-	
-	public boolean removeTag(String tag) {
-		return tags.remove(tag);
-	}
-	//Author: Sam Kyataka
-	public ArrayList<String> getTagList () {
-		ArrayList<String> copy = new ArrayList<String>(tags.size());
-		for (String tag: tags) {
-			copy.add(tag);
-		}
-		return copy;
-	}
-}
-=======
 
 	// Author: E Forward
 	public Buyer (String Id, String firstName, String lastName) {
@@ -104,5 +59,3 @@ public class Buyer implements Serializable{
 		return copy;
 	}
 }
-
->>>>>>> branch 'D3A-Transactions' of git@github.com:myUNB-CSCourses/fft-s1t13.git
