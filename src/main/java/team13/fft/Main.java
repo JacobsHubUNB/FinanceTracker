@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-package team13.fft;
-public class Main {
-=======
 // Author: E Forward
 
 package team13.fft;
@@ -30,6 +26,5 @@ public class Main extends Application{
 		primaryStage.setScene(new Scene(mainLayout, 530, 300));
 		primaryStage.show();
 	}
->>>>>>> b6604f616019d2986e6c88a6b4c1dd522ad79be9
 
 }
