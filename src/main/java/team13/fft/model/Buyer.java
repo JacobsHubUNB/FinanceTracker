@@ -12,6 +12,7 @@ public class Buyer implements Serializable{
 	private String firstName;
 	private String lastName;
 	private ArrayList<String> tags;
+
 	// Author: E Forward
 	public Buyer (String Id, String firstName, String lastName) {
 		this.ID = Id;
@@ -19,6 +20,7 @@ public class Buyer implements Serializable{
 		this.lastName = lastName;
 		tags = new ArrayList<>();
 	}
+
 	// Author: E Forward
 	public String getId() {
 		return ID;

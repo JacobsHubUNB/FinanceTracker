@@ -1,6 +1,6 @@
 // Author: E Forward
 
-package team13.fft;
+package main.java.team13.fft;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -26,5 +26,4 @@ public class Main extends Application{
 		primaryStage.setScene(new Scene(mainLayout, 530, 300));
 		primaryStage.show();
 	}
-
 }
