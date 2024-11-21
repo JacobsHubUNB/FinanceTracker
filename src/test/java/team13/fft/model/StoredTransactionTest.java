@@ -23,6 +23,19 @@ public class StoredTransactionTest {
 		assertEquals(testDes,"Shoppers Drug Mart");
 		assertEquals(testVal,125.0);
 		assertEquals(testIsCredit,true);	
+		assertEquals(testPoints,250);
+		assertEquals(testIsRepeated,false);
 		
+		Buyer testBuyer = new Buyer("101","Sahand","Allahviranlou");
+		Category testCat = new Category("Groceries");
+		
+		assertNotEquals(testBuyer,testTransaction.getBuyer());
+		assertNotEquals(testCat,testTransaction.getCategory());
+		
+		testTransaction.setBuyer(testBuyer);
+		testTransaction.setCategory(testCat);
+		
+		assertEquals(testBuyer,testTransaction.getBuyer());
+		assertEquals(testCat,testTransaction.getCategory());
 	}
 }
