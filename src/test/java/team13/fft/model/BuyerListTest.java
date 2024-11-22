@@ -14,7 +14,7 @@ public class BuyerListTest {
 		Buyer b2 = new Buyer("EK", "Ethan", "Khan");
 		Buyer b3 = new Buyer("KS", "Kate", "Smith");
 		
-		String file = "./src/main/java/team13/fft/resources/BuyerList.dat";
+		String file = "./src/test/java/team13/fft/resources/BuyerList.dat";
 		DataReader<Buyer> reader1 = new ObjectReader<Buyer>(file);
 		BuyerList list1 = new BuyerList(reader1);
 		
