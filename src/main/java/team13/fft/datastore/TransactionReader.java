@@ -22,6 +22,7 @@ public class TransactionReader implements DataReader<Transaction>{
 	
 	public TransactionReader(String fileIn){
 		fileName = fileIn;
+		list = null;
 	}
 	
 	@Override

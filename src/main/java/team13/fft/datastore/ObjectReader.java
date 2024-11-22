@@ -16,6 +16,7 @@ public class ObjectReader<ObjType> implements DataReader<ObjType>{
 	
 	public ObjectReader (String fileIn) {
 		fileName = fileIn;
+		list = null;
 	}
 
 	@SuppressWarnings("unchecked")
@@ -23,10 +24,11 @@ public class ObjectReader<ObjType> implements DataReader<ObjType>{
 	public ArrayList<ObjType> load() {
 		list = new ArrayList<ObjType>();
 		FileInputStream inputStream = null;
+		ObjectInputStream objStream = null;
 		
 		try {
 			inputStream = new FileInputStream(fileName);
-			ObjectInputStream objStream = new ObjectInputStream(inputStream);
+			objStream = new ObjectInputStream(inputStream);
 			boolean end = false;
 			while(!end) {
 				try {
@@ -35,19 +37,25 @@ public class ObjectReader<ObjType> implements DataReader<ObjType>{
 				catch(EOFException e) {
 					end = true;
 				}
-			}
-			objStream.close();		
+			}	
 		}
-		catch(IOException | ClassNotFoundException e) {
+		catch(ClassNotFoundException e) {
 			System.out.println("Failed in reading the whole file\n");
+			e.printStackTrace();
+		}
+		catch(IOException e) {
+			System.out.println("Failed opening the input streams\n");
 			e.printStackTrace();
 		}
 		finally {
 			if(inputStream != null) {
 				try {
+					if (objStream != null) {
+						objStream.close();
+					}					
 					inputStream.close();
 				} catch (IOException e) {
-					System.out.println("Failed in closing input stream\n");
+					System.out.println("Failed in closing the input streams\n");
 					e.printStackTrace();
 				}
 			}
