@@ -8,6 +8,7 @@ import java.util.Iterator;
 import java.util.Scanner;
 
 import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -39,11 +40,15 @@ public class TransactionReader implements DataReader<Transaction>{
 			while(rowIterator.hasNext()) {
 				
 				XSSFRow row = (XSSFRow) rowIterator.next();
+				XSSFCell col1 = row.getCell(0);
+				XSSFCell col2 = row.getCell(1);
+				XSSFCell col3 = row.getCell(2);
+				XSSFCell col4 = row.getCell(3);
 				
-				String date = row.getCell(0).getStringCellValue();
-				String desc = row.getCell(1).getStringCellValue();
-				double debit = row.getCell(2).getNumericCellValue();
-				double credit = row.getCell(3).getNumericCellValue();
+				String date = (col1 != null)? col1.getStringCellValue() : "";
+				String desc = (col2 != null)? col2.getStringCellValue() : "<empty>";
+				double debit = (col3 != null)? col3.getNumericCellValue(): 0.0;
+				double credit = (col4 != null)? col4.getNumericCellValue(): 0.0;
 				
 				int day = 0, month = 0, year = 0;
 				Scanner scan = new Scanner(date);
