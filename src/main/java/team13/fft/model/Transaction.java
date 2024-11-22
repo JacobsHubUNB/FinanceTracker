@@ -24,7 +24,7 @@ public class Transaction {
 	
 	//Author: S. Mdluli
 	public String getDateString() {
-		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/DD/YYYY");
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/YYYY");
 		String formattedDate = date.format(formatter);
 		return formattedDate;
 	}
