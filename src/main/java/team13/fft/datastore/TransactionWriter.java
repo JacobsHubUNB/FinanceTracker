@@ -80,6 +80,7 @@ public class TransactionWriter implements DataWriter {
 				success = true;
 			} catch (IOException e) {
 				System.out.println("Writing transactions to given file failed.");
+				e.printStackTrace();
 			}
 		}
 		return success;
