@@ -17,14 +17,14 @@ public class StoredTransactionTest {
 		double testVal = testTransaction.getValue();
 		boolean testIsCredit = testTransaction.getIsCredit();
 		int testPoints = testTransaction.getPoints();
-		boolean testIsRepeated = testTransaction.getIsRepeated();
+		boolean testIsRepeated = testTransaction.getRepeatStatus();
 		
 		assertEquals(testDate,date);
 		assertEquals(testDes,"Shoppers Drug Mart");
 		assertEquals(testVal,125.0);
 		assertEquals(testIsCredit,true);	
 		assertEquals(testPoints,250);
-		assertEquals(testIsRepeated,false);
+		assertEquals(testIsRepeated,false);//
 		
 		Buyer testBuyer = new Buyer("101","Sahand","Allahviranlou");
 		Category testCat = new Category("Groceries");
@@ -35,7 +35,7 @@ public class StoredTransactionTest {
 		testTransaction.setBuyer(testBuyer);
 		testTransaction.setCategory(testCat);
 		
-		assertEquals(testBuyer,testTransaction.getBuyer());
-		assertEquals(testCat,testTransaction.getCategory());
+		assertEquals(testBuyer.getId(),testTransaction.getBuyer());
+		assertEquals(testCat.getLabel(),testTransaction.getCategory());
 	}
 }
