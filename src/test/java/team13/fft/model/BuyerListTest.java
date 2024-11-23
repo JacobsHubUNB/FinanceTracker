@@ -17,17 +17,18 @@ public class BuyerListTest {
 		String file = "./src/test/java/team13/fft/resources/BuyerListTest.dat";
 		DataReader<Buyer> reader1 = new ObjectReader<Buyer>(file);
 		BuyerList list1 = new BuyerList(reader1);
-		
-		if(list1.getList().size() == 0) {
+		int size1 = list1.getList().size();
+		if(size1 == 0) {
 			list1.addBuyer(b1);
 			list1.addBuyer(b2);
 			list1.addBuyer(b3);
 		}
-		int size1 = list1.getList().size();
+		size1 = list1.getList().size();
 		
 		DataWriter writer = new ObjectWriter<Buyer, BuyerList>(file, list1);
 		writer.upload();
-		BuyerList list2 = new BuyerList(reader1);
+		DataReader<Buyer> reader2 = new ObjectReader<Buyer>(file);
+		BuyerList list2 = new BuyerList(reader2);
 		int size2 = list2.getList().size();
 		
 		assertEquals(size1, size2);

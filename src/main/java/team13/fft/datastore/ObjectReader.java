@@ -23,6 +23,7 @@ public class ObjectReader<ObjType> implements DataReader<ObjType>{
 	@Override
 	public ArrayList<ObjType> load() {
 		list = new ArrayList<ObjType>();
+		boolean doneReading = false;
 		FileInputStream inputStream = null;
 		ObjectInputStream objStream = null;
 		
@@ -37,7 +38,8 @@ public class ObjectReader<ObjType> implements DataReader<ObjType>{
 				catch(EOFException e) {
 					end = true;
 				}
-			}	
+			}
+			doneReading = true;
 		}
 		catch(ClassNotFoundException e) {
 			System.out.println("Failed in reading the whole file\n");
@@ -60,6 +62,10 @@ public class ObjectReader<ObjType> implements DataReader<ObjType>{
 				}
 			}
 		}
+		
+		if (!doneReading) {
+			return null;
+		}	
 		return list;
 	}
 }
