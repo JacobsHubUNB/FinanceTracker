@@ -59,12 +59,6 @@ public class StoredTransaction extends Transaction
 		return isRepeated;
 	}
 	
-	public boolean getIsRepeated()
-	{
-		boolean temp = isRepeated;
-		return temp;
-	}
-	
 	//@Override
 	public String toString()
 	{

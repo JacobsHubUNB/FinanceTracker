@@ -22,6 +22,7 @@ public class TransactionReader implements DataReader<Transaction>{
 	
 	public TransactionReader(String fileIn){
 		fileName = fileIn;
+		list = null;
 	}
 	
 	@Override
@@ -29,6 +30,7 @@ public class TransactionReader implements DataReader<Transaction>{
 		FileInputStream inputStream = null;
 		XSSFWorkbook workBook = null;
 		list = new ArrayList<Transaction>();
+		boolean doneReading = false;
 		
 		try {
 			inputStream = new FileInputStream(fileName);
@@ -77,6 +79,7 @@ public class TransactionReader implements DataReader<Transaction>{
 				if (formattedDate != null) {
 					list.add(new Transaction(formattedDate, desc, amount, isCredit));
 				}
+				doneReading = true;
 			}
 			
 		} catch (IOException | NumberFormatException | IllegalStateException e) {
@@ -95,6 +98,10 @@ public class TransactionReader implements DataReader<Transaction>{
 					e.printStackTrace();
 				}
 			}
+		}
+		
+		if(!doneReading) {
+			return null;
 		}
 		
 		return list;

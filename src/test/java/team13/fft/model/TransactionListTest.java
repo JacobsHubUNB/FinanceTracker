@@ -8,7 +8,7 @@ import team13.fft.datastore.TransactionReader;
 public class TransactionListTest {
 	@Test
 	void testConstructor() {
-		String file = "./src/main/java/team13/fft/resources/BankStatementSample.xlsx";
+		String file = "./src/test/java/team13/fft/resources/BankStatementSample.xlsx";
 		DataReader<Transaction> reader = new TransactionReader(file);
 		TransactionList list = new TransactionList(reader);
 		 String correct = "10/22/2019 | LOBLAWS #1066 | 62.78 | Debit\n"

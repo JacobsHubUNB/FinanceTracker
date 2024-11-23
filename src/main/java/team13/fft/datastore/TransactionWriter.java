@@ -38,13 +38,25 @@ public class TransactionWriter implements DataWriter {
 				XSSFSheet sheet = workBook.createSheet(sheetName);
 				ArrayList<Transaction> data = list.getList();
 				
+				XSSFRow row = sheet.createRow(0);
+				XSSFCell cell1 = row.createCell(0);
+				XSSFCell cell2 = row.createCell(1);
+				XSSFCell cell3 = row.createCell(2);
+				XSSFCell cell4 = row.createCell(3);
+				XSSFCell cell5 = row.createCell(4);
+				cell1.setCellValue("Date");
+				cell2.setCellValue("Description");
+				cell3.setCellValue("Amount");
+				cell4.setCellValue("Buyer");
+				cell5.setCellValue("Category");
+				
 				for (int i = 1; i < data.size(); i++) {
-					XSSFRow row = sheet.createRow(i);
-					XSSFCell cell1 = row.createCell(0);
-					XSSFCell cell2 = row.createCell(1);
-					XSSFCell cell3 = row.createCell(2);
-					XSSFCell cell4 = row.createCell(3);
-					XSSFCell cell5 = row.createCell(4);
+					row = sheet.createRow(i);
+					cell1 = row.createCell(0);
+					cell2 = row.createCell(1);
+					cell3 = row.createCell(2);
+					cell4 = row.createCell(3);
+					cell5 = row.createCell(4);
 					
 					Transaction transaction = data.get(i);
 					String date = transaction.getDateString();
