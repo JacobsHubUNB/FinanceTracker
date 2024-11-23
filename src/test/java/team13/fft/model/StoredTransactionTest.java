@@ -24,7 +24,7 @@ public class StoredTransactionTest {
 		assertEquals(testVal,125.0);
 		assertEquals(testIsCredit,true);	
 		assertEquals(testPoints,250);
-		assertEquals(testIsRepeated,false);//
+		assertEquals(testIsRepeated,false);
 		
 		Buyer testBuyer = new Buyer("101","Sahand","Allahviranlou");
 		Category testCat = new Category("Groceries");
