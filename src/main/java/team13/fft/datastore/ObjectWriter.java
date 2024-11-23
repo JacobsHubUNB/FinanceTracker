@@ -22,11 +22,9 @@ public class ObjectWriter <ObjType extends Serializable , ListType extends Objec
 	public boolean upload() {
 		boolean success = false;
 		if(list != null) {
-			FileOutputStream outStream = null;
-			ObjectOutputStream objStream = null;
-			try {
-				outStream = new FileOutputStream(fileName);
-				objStream = new ObjectOutputStream(outStream);
+			try(FileOutputStream outStream = new FileOutputStream(fileName);
+				ObjectOutputStream objStream = new ObjectOutputStream(outStream);) {
+				
 				ArrayList<ObjType> data = list.getList();
 				for (int i = 0; i < data.size(); i++) {
 					objStream.writeObject(data.get(i));
@@ -35,17 +33,6 @@ public class ObjectWriter <ObjType extends Serializable , ListType extends Objec
 			}
 			catch(IOException e) {
 				System.out.println("Writing Objects to the file failed");
-			}
-			finally {
-				if (outStream != null && objStream != null) {
-					try{
-						objStream.close();
-						outStream.close();
-					}
-					catch (IOException e) {
-						System.out.println("Failed closing the object output streams.");
-					}									
-				}
 			}
 		}
 		return success;

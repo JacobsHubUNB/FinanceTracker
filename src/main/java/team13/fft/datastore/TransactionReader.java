@@ -27,20 +27,16 @@ public class TransactionReader implements DataReader<Transaction>{
 	
 	@Override
 	public ArrayList<Transaction> load() {
-		FileInputStream inputStream = null;
-		XSSFWorkbook workBook = null;
 		list = new ArrayList<Transaction>();
 		boolean doneReading = false;
 		
-		try {
-			inputStream = new FileInputStream(fileName);
-			workBook = new XSSFWorkbook(inputStream);
-			XSSFSheet sheet = workBook.getSheetAt(0);
+		try (FileInputStream inputStream = new FileInputStream(fileName);
+			 XSSFWorkbook workBook = new XSSFWorkbook(inputStream);){
 			
+			XSSFSheet sheet = workBook.getSheetAt(0);
 			Iterator<Row> rowIterator = sheet.iterator();
 			rowIterator.next();
 			while(rowIterator.hasNext()) {
-				
 				XSSFRow row = (XSSFRow) rowIterator.next();
 				XSSFCell col1 = row.getCell(0);
 				XSSFCell col2 = row.getCell(1);
@@ -54,7 +50,7 @@ public class TransactionReader implements DataReader<Transaction>{
 				
 				int day = 0, month = 0, year = 0;
 				Scanner scan = new Scanner(date);
-				scan.useDelimiter("-");
+				scan.useDelimiter("/");
 				
 				while(scan.hasNext()) {
 					day = scan.nextInt();
@@ -79,32 +75,16 @@ public class TransactionReader implements DataReader<Transaction>{
 				if (formattedDate != null) {
 					list.add(new Transaction(formattedDate, desc, amount, isCredit));
 				}
-				doneReading = true;
 			}
-			
+			doneReading = true;
 		} catch (IOException | NumberFormatException | IllegalStateException e) {
 			System.out.println("Failed reading transactions from file\n");
 			e.printStackTrace();
 		}
-		finally {
-			if (inputStream != null) {
-				try {
-					if(workBook != null) {
-						workBook.close();
-					}
-					inputStream.close();
-				} catch (IOException e) {
-					System.out.println("Failed in closing input streams\n");
-					e.printStackTrace();
-				}
-			}
-		}
 		
 		if(!doneReading) {
 			return null;
-		}
-		
+		}		
 		return list;
-		
 	}
 }

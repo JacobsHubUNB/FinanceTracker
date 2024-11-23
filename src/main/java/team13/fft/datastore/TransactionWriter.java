@@ -28,13 +28,12 @@ public class TransactionWriter implements DataWriter {
 	public boolean upload() {
 		boolean success = false;
 		if (list != null) {
-			FileOutputStream outStream = null;
-			FileInputStream inStream = null;
-			XSSFWorkbook workBook = null;
-			try {
-				String sheetName = String.format("%d-%d", list.getYear(), list.getMonth());
-				inStream = new FileInputStream(fileName);
-				workBook = new XSSFWorkbook(inStream);
+			String sheetName = String.format("%d-%d", list.getYear(), list.getMonth());
+			
+			try (FileInputStream inStream = new FileInputStream(fileName);
+				 XSSFWorkbook workBook = new XSSFWorkbook(inStream);
+				 FileOutputStream outStream = new FileOutputStream(fileName);){
+				
 				XSSFSheet sheet = workBook.createSheet(sheetName);
 				ArrayList<Transaction> data = list.getList();
 				
@@ -77,22 +76,10 @@ public class TransactionWriter implements DataWriter {
 					cell5.setCellValue(category);
 				}
 				
-				outStream = new FileOutputStream(fileName);
 				workBook.write(outStream);
 				success = true;
 			} catch (IOException e) {
 				System.out.println("Writing transactions to given file failed.");
-			}
-			finally {
-				if (inStream != null && outStream != null) {
-					try {
-						inStream.close();
-						workBook.close();
-						outStream.close();
-					} catch (IOException e) {
-						System.out.println("Closing the transaction output streams failed.");
-					}
-				}
 			}
 		}
 		return success;

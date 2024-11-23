@@ -24,12 +24,10 @@ public class ObjectReader<ObjType> implements DataReader<ObjType>{
 	public ArrayList<ObjType> load() {
 		list = new ArrayList<ObjType>();
 		boolean doneReading = false;
-		FileInputStream inputStream = null;
-		ObjectInputStream objStream = null;
-		
-		try {
-			inputStream = new FileInputStream(fileName);
-			objStream = new ObjectInputStream(inputStream);
+
+		try (FileInputStream inputStream = new FileInputStream(fileName);
+			 ObjectInputStream objStream = new ObjectInputStream(inputStream);){
+			
 			boolean end = false;
 			while(!end) {
 				try {
@@ -49,20 +47,7 @@ public class ObjectReader<ObjType> implements DataReader<ObjType>{
 			System.out.println("Failed opening the input streams\n");
 			e.printStackTrace();
 		}
-		finally {
-			if(inputStream != null) {
-				try {
-					if (objStream != null) {
-						objStream.close();
-					}					
-					inputStream.close();
-				} catch (IOException e) {
-					System.out.println("Failed in closing the input streams\n");
-					e.printStackTrace();
-				}
-			}
-		}
-		
+				
 		if (!doneReading) {
 			return null;
 		}	
