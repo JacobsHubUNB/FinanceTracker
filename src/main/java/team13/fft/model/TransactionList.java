@@ -14,7 +14,7 @@ public class TransactionList implements ObjectList<Transaction>{
 	{
 		transactionList = reader.load();
 		
-		if (transactionList != null) {
+		if (transactionList != null && transactionList.size() > 0) {
 			month = transactionList.get(0).getDate().getMonthValue();
 			year = transactionList.get(0).getDate().getYear();
 		}

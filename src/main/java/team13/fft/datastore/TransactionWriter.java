@@ -1,5 +1,6 @@
 package team13.fft.datastore;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -30,9 +31,9 @@ public class TransactionWriter implements DataWriter {
 		if (list != null) {
 			String sheetName = String.format("%d-%d", list.getYear(), list.getMonth());
 			
-			try (FileInputStream inStream = new FileInputStream(fileName);
-				 XSSFWorkbook workBook = new XSSFWorkbook(inStream);
-				 FileOutputStream outStream = new FileOutputStream(fileName);){
+			File file = new File(fileName);
+			try (FileInputStream in = (file.exists())? new FileInputStream(file): null;
+				 XSSFWorkbook workBook = (file.exists())? new XSSFWorkbook(in):new XSSFWorkbook();){
 				
 				XSSFSheet sheet = workBook.createSheet(sheetName);
 				ArrayList<Transaction> data = list.getList();
@@ -49,7 +50,7 @@ public class TransactionWriter implements DataWriter {
 				cell4.setCellValue("Buyer");
 				cell5.setCellValue("Category");
 				
-				for (int i = 1; i < data.size(); i++) {
+				for (int i = 1, j = 0; j < data.size(); i++, j++) {
 					row = sheet.createRow(i);
 					cell1 = row.createCell(0);
 					cell2 = row.createCell(1);
@@ -57,7 +58,7 @@ public class TransactionWriter implements DataWriter {
 					cell4 = row.createCell(3);
 					cell5 = row.createCell(4);
 					
-					Transaction transaction = data.get(i);
+					Transaction transaction = data.get(j);
 					String date = transaction.getDateString();
 					String desc = transaction.getDescription();
 					double value = transaction.getValue();
@@ -75,8 +76,9 @@ public class TransactionWriter implements DataWriter {
 					cell4.setCellValue(buyer);
 					cell5.setCellValue(category);
 				}
-				
+				FileOutputStream outStream = new FileOutputStream(fileName);
 				workBook.write(outStream);
+				outStream.close();
 				success = true;
 			} catch (IOException e) {
 				System.out.println("Writing transactions to given file failed.");
