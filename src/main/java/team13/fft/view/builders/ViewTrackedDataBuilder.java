@@ -20,8 +20,9 @@ public class ViewTrackedDataBuilder implements Builder<Region>
 		GridPane results = new GridPane(15,15);
 		results.setId("load-pane");
 		results.add(title(),5,0);
-		results.add(viewLedgerButton(),1,1);
-		results.add(viewByCategoryButton(), 0, 0);
+		results.add(viewLedgerButton(),5,1);
+		results.add(viewByCategoryButton(), 5, 2);
+		results.add(viewByBuyerButton(), 5, 3);
 		return results;
 	}
 	
@@ -39,7 +40,13 @@ public class ViewTrackedDataBuilder implements Builder<Region>
 	
 	private Node viewByCategoryButton()
 	{
-		Button results = new Button("By Category");
+		Button results = new Button("Category");
+		return results;
+	}
+	
+	private Node viewByBuyerButton()
+	{
+		Button results = new Button("Buyer");
 		return results;
 	}
 }
