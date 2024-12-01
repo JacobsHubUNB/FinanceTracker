@@ -4,7 +4,6 @@ package team13.fft.view.builders;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.GridPane;
 import javafx.util.Builder;
@@ -23,7 +22,6 @@ public class ViewTrackedDataBuilder implements Builder<Region>
 		results.add(title(),5,0);
 		results.add(viewLedgerButton(),1,1);
 		results.add(viewByCategoryButton(), 0, 0);
-		results.add(results, 0, 0);
 		return results;
 	}
 	
