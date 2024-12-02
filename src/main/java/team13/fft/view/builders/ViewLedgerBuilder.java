@@ -1,5 +1,30 @@
 package team13.fft.view.builders;
 
-public class ViewLedgerBuilder {
+import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.GridPane;
+import javafx.util.Builder;
 
+public class ViewLedgerBuilder implements Builder<Region>{
+
+	public ViewLedgerBuilder()
+	{
+	}
+	
+	public Region build()
+	{
+		GridPane results = new GridPane(15,15);
+		
+		return results;
+	}
+	
+	private Node backButton()
+	{
+		Button results = new Button("Back");
+		return results;
+	}
+	
+	
 }
