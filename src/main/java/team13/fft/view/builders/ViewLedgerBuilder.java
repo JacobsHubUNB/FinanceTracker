@@ -16,7 +16,9 @@ public class ViewLedgerBuilder implements Builder<Region>{
 	public Region build()
 	{
 		GridPane results = new GridPane(15,15);
-		
+		results.add(title(), 5, 0);
+		results.add(transactionList(), 5, 1);
+		results.add(backButton(), 3, 3);
 		return results;
 	}
 	
@@ -26,5 +28,15 @@ public class ViewLedgerBuilder implements Builder<Region>{
 		return results;
 	}
 	
+	private Label transactionList()
+	{
+		Label results = new Label("Transaction List... \n");
+		return results;
+	}
 	
+	private Label title()
+	{
+		Label results = new Label("Ledger View");
+		return results;
+	}
 }
