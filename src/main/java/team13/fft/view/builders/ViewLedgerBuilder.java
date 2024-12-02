@@ -7,11 +7,20 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.GridPane;
 import javafx.util.Builder;
+import team13.fft.model.TransactionList;
+import team13.fft.datastore.DataWriter;
+import team13.fft.datastore.TransactionWriter;
 
 public class ViewLedgerBuilder implements Builder<Region>{
-
-	public ViewLedgerBuilder()
+	TransactionList list;
+	String fileName;
+	DataWriter writer;
+	
+	public ViewLedgerBuilder(TransactionList list, String fileName)
 	{
+		this.list = list;
+		this.fileName = fileName;
+		writer = new TransactionWriter(fileName,list);
 	}
 	
 	public Region build()
@@ -31,7 +40,7 @@ public class ViewLedgerBuilder implements Builder<Region>{
 	
 	private Label transactionList()
 	{
-		Label results = new Label("Transaction List... \n");
+		Label results = new Label("Printing Transactions To File...");
 		return results;
 	}
 	
