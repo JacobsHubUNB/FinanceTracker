@@ -7,22 +7,31 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.GridPane;
 import javafx.util.Builder;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import team13.fft.model.TransactionList;
+import team13.fft.model.TransactionsModel;
+import team13.fft.model.Transaction;
 import team13.fft.datastore.DataWriter;
 import team13.fft.datastore.TransactionWriter;
+import java.time.LocalDate;
 
 public class ViewLedgerBuilder implements Builder<Region>{
 	TransactionList list;
 	String fileName;
 	DataWriter writer;
+	TransactionsModel model;
 	
-	public ViewLedgerBuilder(TransactionList list, String fileName)
+	public ViewLedgerBuilder(TransactionList list, String fileName, TransactionsModel model)
 	{
 		this.list = list;
 		this.fileName = fileName;
 		writer = new TransactionWriter(fileName,list);
+		this.model = model;
 	}
 	
+	@Override
 	public Region build()
 	{
 		GridPane results = new GridPane(15,15);
@@ -38,9 +47,27 @@ public class ViewLedgerBuilder implements Builder<Region>{
 		return results;
 	}
 	
-	private Label transactionList()
+	private Node transactionList()
 	{
-		Label results = new Label("Printing Transactions To File...");
+		TableView<Transaction> results = new TableView<>(model.getTransactionList());
+		
+		TableColumn<Transaction, LocalDate> dateColumn = new TableColumn<Transaction, LocalDate>("Date");
+		dateColumn.setCellValueFactory(new PropertyValueFactory<Transaction, LocalDate>("dateString"));
+		
+		TableColumn<Transaction, String> descColumn = new TableColumn<Transaction, String>("Description");
+		descColumn.setCellValueFactory(new PropertyValueFactory<Transaction, String>("description"));
+		
+		TableColumn<Transaction, Double> valueColumn = new TableColumn<Transaction, Double>("Value");
+		valueColumn.setCellValueFactory(new PropertyValueFactory<Transaction, Double>("value"));
+		
+		TableColumn<Transaction, Boolean> isCreditColumn = new TableColumn<Transaction, Boolean>("IsCredit");
+		isCreditColumn.setCellValueFactory(new PropertyValueFactory<Transaction, Boolean>("isCredit"));
+		
+		results.getColumns().add(dateColumn);
+		results.getColumns().add(descColumn);
+		results.getColumns().add(valueColumn);
+		results.getColumns().add(isCreditColumn);
+		results.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);	
 		return results;
 	}
 	
