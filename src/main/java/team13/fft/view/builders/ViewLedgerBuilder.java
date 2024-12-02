@@ -19,7 +19,7 @@ public class ViewLedgerBuilder implements Builder<Region>{
 		GridPane results = new GridPane(15,15);
 		results.add(title(), 5, 0);
 		results.add(transactionList(), 5, 1);
-		results.add(backButton(), 3, 9);
+		results.add(backButton(), 3, 15);
 		return results;
 	}
 	
