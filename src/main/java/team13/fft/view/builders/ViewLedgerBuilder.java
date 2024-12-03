@@ -37,7 +37,17 @@ public class ViewLedgerBuilder implements Builder<Region>{
 	{
 		GridPane results = new GridPane(15,15);
 		results.add(title(), 5, 0);
-		results.add(transactionList(), 5, 1);
+		
+		if(writer.upload() == true)
+		{
+			results.add(transactionList(), 5, 1);
+			results.add(sucessMessage(), 5, 2);
+		}
+		else
+		{
+			results.add(failureMessage(), 5, 1);
+		}
+		
 		results.add(backButton(), 3, 15);
 		return results;
 	}
@@ -78,6 +88,20 @@ public class ViewLedgerBuilder implements Builder<Region>{
 	private Label title()
 	{
 		Label results = new Label("Ledger View");
+		return results;
+	}
+	
+	//Author S. Allahviranou
+	private Label sucessMessage()
+	{
+		Label results = new Label("Ledger Printed to File Succesfull!");
+		return results;
+	}
+	
+	//Author S. Allahviranlou
+	private Label failureMessage()
+	{
+		Label results = new Label("Ledger Failed to Print to File!");
 		return results;
 	}
 }
