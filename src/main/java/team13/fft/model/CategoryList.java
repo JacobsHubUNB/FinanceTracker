@@ -1,15 +1,15 @@
-//Authors: E Forward, S Kyataka
+
 
 package team13.fft.model;
 
 import java.util.ArrayList;
 import team13.fft.datastore.DataReader;
 
-//Author: Eric and Sam
+
 public class CategoryList implements ObjectList<Category> {
 
 	private ArrayList<Category> listOfCategory;
-	//Author: Sam and Eric
+
 	public CategoryList (DataReader<Category> reader) {
 		listOfCategory = reader.load();
 		if (listOfCategory == null) {

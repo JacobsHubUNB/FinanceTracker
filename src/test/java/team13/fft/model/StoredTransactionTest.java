@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 
-//Author: S. Allahviranlou
+
 public class StoredTransactionTest {
 	@Test
 	void testConstructor()
