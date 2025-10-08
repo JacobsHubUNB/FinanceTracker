@@ -1,4 +1,4 @@
-//Authors: E Forward, S Kyataka
+
 
 package team13.fft.model;
 

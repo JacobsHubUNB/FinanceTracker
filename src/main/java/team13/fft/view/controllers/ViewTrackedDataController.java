@@ -1,4 +1,4 @@
-//Author: S. Allahviranlou
+
 package team13.fft.view.controllers;
 
 import javafx.scene.layout.Region;

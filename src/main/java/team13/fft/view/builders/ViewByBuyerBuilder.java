@@ -1,4 +1,4 @@
-//Author: Sinethemba Mdluli
+
 package team13.fft.view.builders;
 
 import javafx.scene.Node;

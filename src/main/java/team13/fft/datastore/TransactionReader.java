@@ -15,7 +15,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import team13.fft.model.Transaction;
 
-//Author: Sam Kyataka
+
 public class TransactionReader implements DataReader<Transaction>{
 	private String fileName;
 	private ArrayList<Transaction> list;

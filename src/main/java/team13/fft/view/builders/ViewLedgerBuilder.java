@@ -22,7 +22,7 @@ public class ViewLedgerBuilder implements Builder<Region>{
 	DataWriter writer;
 	TransactionsModel model;
 
-	//Author S. Allahviranlou
+	
 	public ViewLedgerBuilder(TransactionList list, String fileName, TransactionsModel model)
 	{
 		this.list = list;
@@ -31,7 +31,7 @@ public class ViewLedgerBuilder implements Builder<Region>{
 		this.model = model;
 	}
 	
-	//Author S. Allahviranlou
+	
 	@Override
 	public Region build()
 	{
@@ -52,14 +52,14 @@ public class ViewLedgerBuilder implements Builder<Region>{
 		return results;
 	}
 	
-	//Author S. Allahviranlou
+	
 	private Node backButton()
 	{
 		Button results = new Button("Back");
 		return results;
 	}
 	
-	//Author S. Kyataka
+	
 	private Node transactionList()
 	{
 		TableView<Transaction> results = new TableView<>(model.getTransactionList());
@@ -84,21 +84,21 @@ public class ViewLedgerBuilder implements Builder<Region>{
 		return results;
 	}
 	
-	//Author S. Allahviranlou
+	
 	private Label title()
 	{
 		Label results = new Label("Ledger View");
 		return results;
 	}
 	
-	//Author S. Allahviranou
+	
 	private Label sucessMessage()
 	{
 		Label results = new Label("Ledger Printed to File Succesfull!");
 		return results;
 	}
 	
-	//Author S. Allahviranlou
+	
 	private Label failureMessage()
 	{
 		Label results = new Label("Ledger Failed to Print to File!");

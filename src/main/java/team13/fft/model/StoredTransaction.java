@@ -1,4 +1,4 @@
-//Author: S. Allahviranlou
+
 package team13.fft.model;
 import java.time.LocalDate;
 

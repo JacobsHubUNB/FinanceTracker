@@ -1,4 +1,4 @@
-// Author: E Forward
+
 
 package team13.fft;
 
@@ -8,6 +8,8 @@ import javafx.scene.Scene;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import team13.fft.view.controllers.AddBuyerController;
+import team13.fft.view.controllers.ViewByBuyerController;
+
 
 public class Main extends Application{
 
@@ -19,8 +21,8 @@ public class Main extends Application{
 	public void start(Stage primaryStage) throws Exception {
 
 		GridPane mainLayout = new GridPane(10, 10);
-//		mainLayout.setPadding(new Insets(10, 10, 10, 10));
-//		mainLayout.add(new AddBuyerController().getView(), 0, 0);
+		mainLayout.setPadding(new Insets(10, 10, 10, 10));
+		mainLayout.add(new ViewByBuyerController().getView(), 0, 0);
 		
 		primaryStage.setTitle("Family Finance Tracker");
 		primaryStage.setScene(new Scene(mainLayout, 530, 300));

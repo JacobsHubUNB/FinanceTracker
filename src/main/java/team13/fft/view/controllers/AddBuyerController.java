@@ -1,4 +1,4 @@
-// Author: E Forward
+
 
 package team13.fft.view.controllers;
 
